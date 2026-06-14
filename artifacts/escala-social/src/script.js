@@ -80,18 +80,28 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.key === 'Escape') closeModal();
   });
 
-  /* Service card buttons — placeholder */
-  document.querySelectorAll('.service-btn').forEach((btn) => {
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const name = btn.closest('.service-card').querySelector('.service-name').textContent;
-      const original = btn.textContent;
-      btn.textContent = 'Em breve!';
-      btn.style.pointerEvents = 'none';
-      setTimeout(() => {
-        btn.textContent = original;
-        btn.style.pointerEvents = '';
-      }, 1800);
+  /* Carousel — click to select */
+  const selectedIds = new Set();
+
+  document.querySelectorAll('.net-item').forEach((item) => {
+    item.addEventListener('click', () => {
+      const id = item.dataset.id;
+      const isSelected = item.classList.contains('selected');
+
+      /* Toggle all items sharing this data-id (original + duplicate) */
+      document.querySelectorAll(`.net-item[data-id="${id}"]`).forEach((el) => {
+        if (isSelected) {
+          el.classList.remove('selected');
+        } else {
+          el.classList.add('selected');
+        }
+      });
+
+      if (isSelected) {
+        selectedIds.delete(id);
+      } else {
+        selectedIds.add(id);
+      }
     });
   });
 });
