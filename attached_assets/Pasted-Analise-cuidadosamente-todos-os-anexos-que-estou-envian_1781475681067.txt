@@ -1,0 +1,178 @@
+Analise cuidadosamente todos os anexos que estou enviando junto desta solicitação.
+
+O objetivo é construir uma plataforma de venda de seguidores para Instagram com aparência premium, moderna e extremamente profissional.
+
+IMPORTANTE
+
+Use obrigatoriamente as imagens anexadas.
+
+Anexo 1
+
+Logo oficial da plataforma.
+
+Utilize esta logo no canto superior esquerdo do topo.
+
+Anexo 2
+
+Banner principal.
+
+Este banner deve substituir completamente a área onde atualmente existe:
+
+"Cresça nas Redes Sociais"
+
+e o texto abaixo.
+
+Não recrie o banner.
+
+Não gere uma versão parecida.
+
+Utilize exatamente a imagem enviada.
+
+ESTRUTURA DO PROJETO
+
+Quero uma estrutura simples.
+
+Evite criar dezenas de arquivos e pastas.
+
+Estrutura preferencial:
+
+/
+├── index.html
+├── style.css
+├── script.js
+└── images/
+
+Se algum arquivo JS não for necessário, mantenha apenas:
+
+index.html
+style.css
+images/
+NÃO UTILIZAR
+
+Evite:
+
+React
+NextJS
+Tailwind
+Typescript
+Componentização excessiva
+Estruturas complexas
+Dependências desnecessárias
+Pastas desnecessárias
+
+Quero HTML, CSS e JavaScript puro.
+
+Projeto leve.
+
+TOPO DO SITE
+
+Quero replicar a estrutura visual da referência enviada.
+
+Layout:
+
+Esquerda
+
+Logo enviada no Anexo 1.
+
+Centro
+
+Botão:
+
++ DEPOSITAR
+Direita
+
+Card:
+
+Saldo: R$ 0,00
+EFEITO DO TOPO
+
+Aplicar efeito Liquid Glass (vidro líquido).
+
+Inspirado no componente que enviei.
+
+Mas adaptado para HTML/CSS puro.
+
+O topo inteiro deve parecer:
+
+Vidro líquido
+Translúcido
+Premium
+Moderno
+Brilho suave
+Reflexos dinâmicos
+Bordas arredondadas
+
+Aplicar:
+
+backdrop-filter: blur(18px);
+
+Além de:
+
+background: rgba(255,255,255,0.08);
+
+e
+
+border: 1px solid rgba(255,255,255,0.15);
+FUNCIONALIDADE DO SALDO
+
+Inicialmente mostrar:
+
+Saldo: R$ 0,00
+
+Preparar a estrutura para futuras integrações.
+
+Quando houver depósito futuramente o valor deverá atualizar automaticamente.
+
+Por enquanto deixar somente visual.
+
+BANNER PRINCIPAL
+
+Logo abaixo do topo.
+
+Utilizar exatamente a imagem do Anexo 2.
+
+Requisitos:
+
+largura 100%
+bordas suaves
+responsivo
+sem cortes importantes
+DESIGN GERAL
+
+Visual inspirado em:
+
+Mercado Pago
+Nubank
+Apple
+Stripe
+
+Misturando:
+
+Glassmorphism
+Liquid Glass
+Interface premium
+RESPONSIVIDADE
+
+Mobile primeiro.
+
+Prioridade máxima para:
+
+iPhone
+Android
+
+O layout deve permanecer perfeito entre:
+
+320px até 1920px
+PERFORMANCE
+
+Utilizar:
+
+transform
+opacity
+will-change
+
+Evitar:
+
+animações pesadas
+bibliotecas externas
+efeitos que travem dispositivos móveis
