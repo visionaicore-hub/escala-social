@@ -586,6 +586,7 @@ body {
 
 .svc-section {
   padding: 0 20px 40px;
+  margin-top: -12px;
   background: var(--bg-light);
 }
 
