@@ -201,11 +201,64 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  /* ---- Quantity / Price calculator ---- */
+  const PRICE_PER_UNIT = {
+    'seguidores-global': 0.002,
+  };
+
+  const DEFAULT_QTY = {
+    'seguidores-global': 5000,
+  };
+
+  let currentSvc = 'seguidores-global';
+
+  function formatQty(n) {
+    return Number(n).toLocaleString('pt-BR');
+  }
+
+  function formatPrice(value) {
+    return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 2 });
+  }
+
+  function updatePrice() {
+    const input    = document.getElementById('svcQtyInput');
+    const display  = document.getElementById('svcPriceDisplay');
+    if (!input || !display) return;
+    const qty  = Math.max(0, parseInt(input.value, 10) || 0);
+    const rate = PRICE_PER_UNIT[currentSvc] ?? 0;
+    display.textContent = formatPrice(qty * rate);
+  }
+
+  function applySvcPricing(svcId) {
+    currentSvc = svcId;
+    const input   = document.getElementById('svcQtyInput');
+    const block   = document.getElementById('svcQtyBlock');
+    if (!input || !block) return;
+
+    if (PRICE_PER_UNIT[svcId] !== undefined) {
+      block.style.display = 'flex';
+      const def = DEFAULT_QTY[svcId] ?? 5000;
+      input.value = def;
+      updatePrice();
+    } else {
+      block.style.display = 'none';
+    }
+  }
+
+  const qtyInput = document.getElementById('svcQtyInput');
+  if (qtyInput) {
+    qtyInput.addEventListener('input', updatePrice);
+  }
+
   /* Service type — single-select */
   document.querySelectorAll('.svc-item').forEach((item) => {
     item.addEventListener('click', () => {
       document.querySelectorAll('.svc-item').forEach((el) => el.classList.remove('selected'));
       item.classList.add('selected');
+      applySvcPricing(item.dataset.svc);
     });
   });
+
+  /* Init with default service */
+  applySvcPricing('seguidores-global');
 });

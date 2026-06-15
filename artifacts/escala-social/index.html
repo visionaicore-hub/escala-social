@@ -296,6 +296,35 @@
 
           </div>
 
+          <!-- Quantity + Price block -->
+          <div class="svc-qty-block" id="svcQtyBlock">
+            <div class="svc-qty-col">
+              <div class="svc-qty-label">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h2v2H3zm4 0h2v2H7zm4 0h2v2h-2zm4 0h2v2h-2zm4 0h2v2h-2zM3 7h2v2H3zm4 0h2v2H7zm4 0h2v2h-2zm4 0h2v2h-2zm4 0h2v2h-2zM3 11h2v2H3zm4 0h2v2H7zm4 0h2v2h-2zm4 0h2v2h-2zm4 0h2v2h-2zM3 15h2v2H3zm4 0h2v2H7zm4 0h2v2h-2zm4 0h2v2h-2zm4 0h2v2h-2zM3 19h2v2H3zm4 0h2v2H7zm4 0h2v2h-2zm4 0h2v2h-2zm4 0h2v2h-2z"/></svg>
+                <span>QUANTIDADE</span>
+              </div>
+              <div class="svc-qty-input-wrap">
+                <input
+                  type="number"
+                  id="svcQtyInput"
+                  class="svc-qty-input"
+                  value="5000"
+                  min="1000"
+                  step="100"
+                />
+              </div>
+            </div>
+            <div class="svc-qty-col">
+              <div class="svc-qty-label svc-qty-label--price">
+                <span class="svc-qty-rs">R$</span>
+                <span>VALOR A PAGAR</span>
+              </div>
+              <div class="svc-qty-input-wrap svc-qty-input-wrap--price">
+                <span id="svcPriceDisplay" class="svc-price-display">R$ 10,00</span>
+              </div>
+            </div>
+          </div>
+
           <!-- Profile / Post link input -->
           <div class="svc-link-block">
             <div class="svc-link-label">
