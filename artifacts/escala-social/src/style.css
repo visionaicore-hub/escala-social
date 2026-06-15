@@ -775,6 +775,91 @@ body {
 }
 
 /* ============================================================
+   SOCIAL PROOF TOAST
+   ============================================================ */
+
+.sp-toast {
+  position: fixed;
+  bottom: 28px;
+  left: 24px;
+  z-index: 300;
+  width: 300px;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.12),
+    0 1px 4px rgba(0, 0, 0, 0.07),
+    0 0 0 1px rgba(0, 0, 0, 0.05);
+  padding: 12px 14px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  pointer-events: none;
+
+  opacity: 0;
+  transform: translateY(12px) scale(0.97);
+  transition:
+    opacity 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+    transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  will-change: opacity, transform;
+}
+
+.sp-toast.sp-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.sp-toast-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sp-toast-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  flex: 0 0 auto;
+  background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sp-toast-icon svg {
+  width: 15px;
+  height: 15px;
+  color: #fff;
+}
+
+.sp-toast-name {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #0f1120;
+  flex: 1;
+  line-height: 1.2;
+}
+
+.sp-toast-time {
+  font-size: 0.72rem;
+  color: rgba(15, 17, 32, 0.45);
+  font-weight: 400;
+  flex: 0 0 auto;
+}
+
+.sp-toast-body {
+  font-size: 0.79rem;
+  color: rgba(15, 17, 32, 0.65);
+  line-height: 1.45;
+  padding-left: 34px;
+}
+
+.sp-toast-body strong {
+  color: #0f1120;
+  font-weight: 600;
+}
+
+/* ============================================================
    FOOTER
    ============================================================ */
 

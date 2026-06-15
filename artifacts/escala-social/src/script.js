@@ -55,6 +55,63 @@ function onScroll() {
   }
 }
 
+/* ---- Social Proof ---- */
+const socialProofs = [
+  { name: 'Ana Paula Ribeiro',    time: '2h',  action: 'curtidas',    phrase: 'Comprou <strong>curtidas</strong> para sua publicação' },
+  { name: 'Carlos Eduardo Lima',  time: '4h',  action: 'seguidores',  phrase: 'Comprou <strong>seguidores</strong> para seu perfil no Instagram' },
+  { name: 'Fernanda Souza',       time: '1h',  action: 'reels',       phrase: 'Comprou <strong>visualizações</strong> para seu Reels' },
+  { name: 'Rafael Oliveira',      time: '3h',  action: 'inscritos',   phrase: 'Comprou <strong>inscritos</strong> para seu perfil no YouTube' },
+  { name: 'Juliana Martins',      time: '5h',  action: 'comentários', phrase: 'Comprou <strong>comentários</strong> para seu perfil no Instagram' },
+  { name: 'Thiago Alves',         time: '6h',  action: 'curtidas',    phrase: 'Comprou <strong>curtidas</strong> para sua publicação' },
+  { name: 'Mariana Costa',        time: '2h',  action: 'seguidores',  phrase: 'Comprou <strong>seguidores</strong> para seu perfil no Instagram' },
+  { name: 'Lucas Ferreira',       time: '8h',  action: 'reels',       phrase: 'Comprou <strong>visualizações</strong> para seu Reels' },
+  { name: 'Camila Pereira',       time: '1h',  action: 'inscritos',   phrase: 'Comprou <strong>inscritos</strong> para seu perfil no YouTube' },
+  { name: 'Bruno Nascimento',     time: '7h',  action: 'curtidas',    phrase: 'Comprou <strong>curtidas</strong> para sua publicação' },
+  { name: 'Larissa Gomes',        time: '3h',  action: 'comentários', phrase: 'Comprou <strong>comentários</strong> para seu perfil no Instagram' },
+  { name: 'Diego Rodrigues',      time: '9h',  action: 'seguidores',  phrase: 'Comprou <strong>seguidores</strong> para seu perfil no Instagram' },
+  { name: 'Priscila Carvalho',    time: '2h',  action: 'reels',       phrase: 'Comprou <strong>visualizações</strong> para seu Reels' },
+  { name: 'Henrique Santos',      time: '5h',  action: 'curtidas',    phrase: 'Comprou <strong>curtidas</strong> para sua publicação' },
+  { name: 'Isabela Mendes',       time: '4h',  action: 'inscritos',   phrase: 'Comprou <strong>inscritos</strong> para seu perfil no YouTube' },
+  { name: 'Vinícius Araújo',      time: '6h',  action: 'comentários', phrase: 'Comprou <strong>comentários</strong> para seu perfil no Instagram' },
+  { name: 'Letícia Barros',       time: '1h',  action: 'seguidores',  phrase: 'Comprou <strong>seguidores</strong> para seu perfil no Instagram' },
+  { name: 'Gabriel Teixeira',     time: '3h',  action: 'reels',       phrase: 'Comprou <strong>visualizações</strong> para seu Reels' },
+  { name: 'Natália Freitas',      time: '7h',  action: 'curtidas',    phrase: 'Comprou <strong>curtidas</strong> para sua publicação' },
+  { name: 'Eduardo Pinto',        time: '2h',  action: 'inscritos',   phrase: 'Comprou <strong>inscritos</strong> para seu perfil no YouTube' },
+];
+
+function runSocialProof() {
+  const toast   = document.getElementById('spToast');
+  const nameEl  = document.getElementById('spName');
+  const timeEl  = document.getElementById('spTime');
+  const bodyEl  = document.getElementById('spBody');
+  if (!toast) return;
+
+  let index = 0;
+
+  function showNext() {
+    const entry = socialProofs[index % socialProofs.length];
+    index++;
+
+    nameEl.textContent  = entry.name;
+    timeEl.textContent  = entry.time;
+    bodyEl.innerHTML    = entry.phrase;
+
+    /* Slide in */
+    toast.classList.add('sp-visible');
+
+    /* Hide after 3 seconds */
+    setTimeout(() => {
+      toast.classList.remove('sp-visible');
+    }, 3000);
+  }
+
+  /* First show after 6 seconds, then every 10 seconds */
+  setTimeout(() => {
+    showNext();
+    setInterval(showNext, 10000);
+  }, 6000);
+}
+
 /* ---- Init ---- */
 document.addEventListener('DOMContentLoaded', () => {
   updateBalanceDisplay();
@@ -74,6 +131,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   window.addEventListener('scroll', onScroll, { passive: true });
+
+  runSocialProof();
 
   /* Keyboard close */
   document.addEventListener('keydown', (e) => {
