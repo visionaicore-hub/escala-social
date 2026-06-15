@@ -173,7 +173,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     const subtitle = document.getElementById('svcSubtitle');
     if (subtitle) {
-      subtitle.textContent = (networkLabels[id] || id) + ' — selecione o que deseja impulsionar';
+      subtitle.textContent = 'Selecione o que deseja impulsionar';
     }
   }
 
