@@ -204,10 +204,12 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ---- Quantity / Price calculator ---- */
   const PRICE_PER_UNIT = {
     'seguidores-global': 0.002,
+    'seguidores-brasil': 0.0099,
   };
 
   const DEFAULT_QTY = {
     'seguidores-global': 5000,
+    'seguidores-brasil': 1000,
   };
 
   let currentSvc = 'seguidores-global';
