@@ -224,25 +224,33 @@ document.addEventListener('DOMContentLoaded', () => {
     return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 2 });
   }
 
+  function parseQty(str) {
+    return parseInt(String(str).replace(/\./g, '').replace(/[^\d]/g, ''), 10) || 0;
+  }
+
+  function formatQtyDisplay(n) {
+    return Number(n).toLocaleString('pt-BR');
+  }
+
   function updatePrice() {
-    const input    = document.getElementById('svcQtyInput');
-    const display  = document.getElementById('svcPriceDisplay');
+    const input   = document.getElementById('svcQtyInput');
+    const display = document.getElementById('svcPriceDisplay');
     if (!input || !display) return;
-    const qty  = Math.max(0, parseInt(input.value, 10) || 0);
+    const qty  = Math.max(0, parseQty(input.value));
     const rate = PRICE_PER_UNIT[currentSvc] ?? 0;
     display.textContent = formatPrice(qty * rate);
   }
 
   function applySvcPricing(svcId) {
     currentSvc = svcId;
-    const input   = document.getElementById('svcQtyInput');
-    const block   = document.getElementById('svcQtyBlock');
+    const input = document.getElementById('svcQtyInput');
+    const block = document.getElementById('svcQtyBlock');
     if (!input || !block) return;
 
     if (PRICE_PER_UNIT[svcId] !== undefined) {
       block.style.display = 'flex';
       const def = DEFAULT_QTY[svcId] ?? 5000;
-      input.value = def;
+      input.value = formatQtyDisplay(def);
       updatePrice();
     } else {
       block.style.display = 'none';
@@ -251,7 +259,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const qtyInput = document.getElementById('svcQtyInput');
   if (qtyInput) {
-    qtyInput.addEventListener('input', updatePrice);
+    qtyInput.addEventListener('input', (e) => {
+      const raw     = e.target.value.replace(/\./g, '').replace(/[^\d]/g, '');
+      const num     = parseInt(raw, 10) || 0;
+      const cursor  = e.target.selectionStart;
+      const oldLen  = e.target.value.length;
+      e.target.value = num > 0 ? formatQtyDisplay(num) : '';
+      const newLen  = e.target.value.length;
+      e.target.setSelectionRange(cursor + (newLen - oldLen), cursor + (newLen - oldLen));
+      updatePrice();
+    });
   }
 
   /* Service type — single-select */
