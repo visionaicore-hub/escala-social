@@ -139,7 +139,20 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.key === 'Escape') closeModal();
   });
 
-  /* Carousel — pause on touch/drag */
+  /* Carousel & Reviews — pause on touch/drag */
+  document.querySelectorAll('.reviews-carousel-row').forEach((row) => {
+    const track = row.querySelector('.reviews-track');
+    if (!track) return;
+    const pause  = () => { track.style.animationPlayState = 'paused'; };
+    const resume = () => { track.style.animationPlayState = 'running'; };
+    row.addEventListener('touchstart',  pause,  { passive: true });
+    row.addEventListener('touchend',    resume, { passive: true });
+    row.addEventListener('touchcancel', resume, { passive: true });
+    row.addEventListener('mousedown',   pause);
+    row.addEventListener('mouseup',     resume);
+    row.addEventListener('mouseleave',  resume);
+  });
+
   document.querySelectorAll('.carousel-row').forEach((row) => {
     const track = row.querySelector('.carousel-track');
     if (!track) return;
