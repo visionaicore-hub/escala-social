@@ -155,12 +155,27 @@ document.addEventListener('DOMContentLoaded', () => {
     row.addEventListener('mouseleave',  resume);
   });
 
-  /* Network labels for subtitle */
+  /* Network labels & link placeholders */
   const networkLabels = {
     instagram: 'Instagram', tiktok: 'TikTok', facebook: 'Facebook',
     youtube: 'YouTube', threads: 'Threads', kwai: 'Kwai',
     x: 'X (Twitter)', spotify: 'Spotify', pinterest: 'Pinterest',
     discord: 'Discord', linkedin: 'LinkedIn', telegram: 'Telegram',
+  };
+
+  const networkPlaceholders = {
+    instagram: 'https://instagram.com/seuperfil',
+    tiktok:    'https://tiktok.com/@seuperfil',
+    facebook:  'https://facebook.com/seuperfil',
+    youtube:   'https://youtube.com/@seucanal',
+    threads:   'https://threads.net/@seuperfil',
+    kwai:      'https://kwai.com/@seuperfil',
+    x:         'https://x.com/seuperfil',
+    spotify:   'https://open.spotify.com/artist/...',
+    pinterest: 'https://pinterest.com/seuperfil',
+    discord:   'https://discord.gg/seuservidor',
+    linkedin:  'https://linkedin.com/in/seuperfil',
+    telegram:  'https://t.me/seuperfil',
   };
 
   /* Carousel — single-select network */
@@ -171,9 +186,9 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.net-item').forEach((el) => {
       el.classList.toggle('selected', el.dataset.id === id);
     });
-    const subtitle = document.getElementById('svcSubtitle');
-    if (subtitle) {
-      subtitle.textContent = 'Selecione o que deseja impulsionar';
+    const input = document.getElementById('svcLinkInput');
+    if (input) {
+      input.placeholder = networkPlaceholders[id] || 'https://...';
     }
   }
 
