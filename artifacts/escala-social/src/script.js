@@ -205,11 +205,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const PRICE_PER_UNIT = {
     'seguidores-global': 0.002,
     'seguidores-brasil': 0.0099,
+    'curtidas-global':   0.001,
   };
 
   const DEFAULT_QTY = {
     'seguidores-global': 5000,
     'seguidores-brasil': 1000,
+    'curtidas-global':   5000,
   };
 
   let currentSvc = 'seguidores-global';
