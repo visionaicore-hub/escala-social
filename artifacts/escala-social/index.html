@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Escala Social — Seguidores Reais para Instagram</title>
+    <title>Escala Social Seguidores Reais para Instagram</title>
     <meta name="description" content="Turbine seu perfil com seguidores reais e brasileiros. Instagram, TikTok, YouTube e muito mais." />
     <meta property="og:title" content="Escala Social" />
     <meta property="og:description" content="Turbine seu perfil com seguidores reais e brasileiros." />
@@ -267,6 +267,15 @@
               <span class="svc-label">Curtidas 🌍</span>
             </div>
 
+            <div class="svc-item" data-svc="comentarios">
+              <div class="svc-icon-wrap">
+                <svg class="svc-svg" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/>
+                </svg>
+              </div>
+              <span class="svc-label">Comentários</span>
+            </div>
+
             <div class="svc-item" data-svc="views-reels">
               <div class="svc-icon-wrap">
                 <svg class="svc-svg" viewBox="0 0 24 24" fill="currentColor">
@@ -274,15 +283,6 @@
                 </svg>
               </div>
               <span class="svc-label">Views Reels</span>
-            </div>
-
-            <div class="svc-item" data-svc="views-story">
-              <div class="svc-icon-wrap">
-                <svg class="svc-svg" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
-                </svg>
-              </div>
-              <span class="svc-label">Views Story</span>
             </div>
 
             <div class="svc-item" data-svc="compartilhamentos">
@@ -342,6 +342,16 @@
                 spellcheck="false"
               />
             </div>
+          </div>
+
+          <!-- Buy Button -->
+          <div class="svc-buy-button-wrap">
+            <button class="btn-buy" id="btnBuy">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+              </svg>
+              <span>COMPRAR AGORA</span>
+            </button>
           </div>
 
         </div>
@@ -556,24 +566,322 @@
 
     </main>
 
-    <!-- DEPOSIT MODAL -->
+    <!-- CHECKOUT MODAL - REDESIGNED -->
+    <div class="modal-overlay" id="checkoutModalOverlay" style="display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(8px); z-index: 9999; align-items: center; justify-content: center; padding: 1rem;">
+      <div style="background: white; border-radius: 24px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); max-width: 480px; width: 100%; max-height: 95vh; overflow-y: auto; position: relative;">
+        
+        <!-- Close Button -->
+        <button id="checkoutModalClose" style="position: absolute; top: 1rem; right: 1rem; width: 32px; height: 32px; border-radius: 50%; background: rgba(0, 0, 0, 0.05); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 10; transition: all 0.2s;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width: 18px; height: 18px;"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+
+        <!-- Step 1: Customer Info & Order Summary -->
+        <div id="checkoutStep1" class="checkout-step">
+          
+          <!-- Header with Discount Badge -->
+          <div style="background: linear-gradient(135deg, #1e293b 0%, #334155 100%); padding: 2rem 1.5rem; border-radius: 24px 24px 0 0; text-align: center; position: relative;">
+            <div style="display: inline-block; background: #10b981; color: white; padding: 0.5rem 1rem; border-radius: 50px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 1rem;">
+              ✨ 20% DE DESCONTO
+            </div>
+            <h2 style="color: white; font-size: 1.5rem; font-weight: 700; margin: 0;">Resumo do Pedido</h2>
+          </div>
+
+          <div style="padding: 1.5rem;">
+            
+            <!-- Quantity Indicator -->
+            <div style="background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); padding: 1.5rem; border-radius: 16px; margin-bottom: 1.5rem; text-align: center;">
+              <div style="font-size: 3rem; font-weight: 800; color: #000000; line-height: 1; margin-bottom: 0.5rem;" id="checkoutQuantity">-</div>
+              <div style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; color: #64748b; font-size: 0.95rem; font-weight: 600;">
+                <svg viewBox="0 0 24 24" fill="currentColor" style="width: 20px; height: 20px;">
+                  <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 01-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 017.8 2z"/><circle cx="12" cy="12" r="3.5" fill="white"/><circle cx="17.5" cy="6.5" r="1.5" fill="white"/>
+                </svg>
+                <span id="checkoutService">-</span>
+              </div>
+            </div>
+
+            <!-- Range/Progress Bar -->
+            <div style="margin-bottom: 1.5rem;">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 0.75rem; color: #64748b; font-weight: 600;">
+                <span>MIN</span>
+                <span>MAX</span>
+              </div>
+              <div style="height: 8px; background: #e2e8f0; border-radius: 50px; overflow: hidden; position: relative;">
+                <div style="position: absolute; left: 0; top: 0; bottom: 0; width: 60%; background: linear-gradient(90deg, #3b82f6 0%, #2563eb 100%);"></div>
+              </div>
+            </div>
+
+            <!-- Link Display -->
+            <div style="background: #f8fafc; padding: 1rem; border-radius: 12px; margin-bottom: 1.5rem; border: 1px solid #e2e8f0;">
+              <div style="font-size: 0.75rem; color: #64748b; font-weight: 600; margin-bottom: 0.25rem;">LINK DO PERFIL:</div>
+              <div style="color: #0f172a; font-size: 0.85rem; word-break: break-all; font-weight: 500;" id="checkoutLink">-</div>
+            </div>
+
+            <!-- Total Price -->
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 1.25rem; background: #f0fdf4; border-radius: 12px; margin-bottom: 1.5rem; border: 2px solid #bbf7d0;">
+              <span style="color: #166534; font-weight: 700; font-size: 1rem;">Total a pagar:</span>
+              <span style="color: #15803d; font-weight: 800; font-size: 1.75rem;" id="checkoutTotal">R$ 0,00</span>
+            </div>
+
+            <!-- Form Fields -->
+            <div style="margin-bottom: 1.5rem;">
+              <label style="display: block; color: #334155; font-weight: 600; font-size: 0.875rem; margin-bottom: 0.5rem;">Nome Completo *</label>
+              <input 
+                type="text" 
+                id="customerName" 
+                placeholder="Digite seu nome completo"
+                style="width: 100%; padding: 0.875rem 1rem; border: 1.5px solid #cbd5e1; border-radius: 12px; font-size: 0.95rem; outline: none; transition: all 0.2s; background: white;"
+                onfocus="this.style.borderColor='#3b82f6'; this.style.boxShadow='0 0 0 3px rgba(59, 130, 246, 0.1)'"
+                onblur="this.style.borderColor='#cbd5e1'; this.style.boxShadow='none'"
+                required
+              />
+            </div>
+
+            <div style="margin-bottom: 1.5rem;">
+              <label style="display: block; color: #334155; font-weight: 600; font-size: 0.875rem; margin-bottom: 0.5rem;">Seu Whatsapp *</label>
+              <input 
+                type="tel" 
+                id="customerPhone" 
+                placeholder="(11) 99999-9999"
+                maxlength="15"
+                style="width: 100%; padding: 0.875rem 1rem; border: 1.5px solid #cbd5e1; border-radius: 12px; font-size: 0.95rem; outline: none; transition: all 0.2s; background: white;"
+                onfocus="this.style.borderColor='#3b82f6'; this.style.boxShadow='0 0 0 3px rgba(59, 130, 246, 0.1)'"
+                onblur="this.style.borderColor='#cbd5e1'; this.style.boxShadow='none'"
+                required
+              />
+            </div>
+
+            <!-- Payment Method Dropdown -->
+            <div style="margin-bottom: 1.5rem;">
+              <label style="display: block; color: #334155; font-weight: 600; font-size: 0.875rem; margin-bottom: 0.5rem;">Método de Pagamento</label>
+              <div style="position: relative; width: 100%; padding: 0.875rem 1rem; border: 1.5px solid #cbd5e1; border-radius: 12px; background: white; display: flex; align-items: center; gap: 0.75rem; cursor: pointer;">
+                <svg viewBox="0 0 24 24" fill="currentColor" style="width: 24px; height: 24px; color: #00d09c;">
+                  <path d="M18.5 2h-13C4.67 2 4 2.67 4 3.5v17c0 .83.67 1.5 1.5 1.5h13c.83 0 1.5-.67 1.5-1.5v-17c0-.83-.67-1.5-1.5-1.5zm-2 18h-9v-1h9v1zm0-3h-9V7h9v10z"/>
+                </svg>
+                <span style="flex: 1; color: #0f172a; font-weight: 600;">Pague via PIX</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 18px; height: 18px; color: #64748b;">
+                  <path d="M6 9l6 6 6-6"/>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Terms Checkbox -->
+            <div style="margin-bottom: 1.5rem;">
+              <label style="display: flex; align-items: start; gap: 0.75rem; cursor: pointer;">
+                <input type="checkbox" id="acceptTerms" style="width: 18px; height: 18px; margin-top: 2px; cursor: pointer; accent-color: #3b82f6;" checked />
+                <span style="color: #64748b; font-size: 0.85rem; line-height: 1.5;">
+                  Eu aceito os <a href="#" style="color: #3b82f6; font-weight: 600; text-decoration: none;">termos de uso</a> e confirmo que as informações são verdadeiras.
+                </span>
+              </label>
+            </div>
+
+            <!-- Submit Button -->
+            <button id="btnGeneratePix" style="width: 100%; padding: 1rem; background: linear-gradient(135deg, #1e293b 0%, #334155 100%); color: white; border: none; border-radius: 12px; font-weight: 700; font-size: 1rem; letter-spacing: 0.5px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.75rem; transition: all 0.3s; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);"
+              onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 8px 20px rgba(0, 0, 0, 0.2)'"
+              onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 12px rgba(0, 0, 0, 0.15)'">
+              <svg viewBox="0 0 24 24" fill="currentColor" style="width: 22px; height: 22px;">
+                <path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/>
+              </svg>
+              FINALIZAR PEDIDO
+            </button>
+
+          </div>
+        </div>
+
+        <!-- Step 2: PIX Payment -->
+        <div id="checkoutStep2" class="checkout-step" style="display: none; padding: 2.5rem 1.5rem;">
+          <div style="text-align: center;">
+            
+            <!-- Título Principal com Urgência -->
+            <h3 style="font-size: 1.75rem; font-weight: 800; color: #0f172a; margin-bottom: 0.75rem; line-height: 1.2;">
+              Pague o PIX antes que expire.
+            </h3>
+            
+            <!-- Subtítulo -->
+            <p style="color: #64748b; margin-bottom: 1.5rem; font-size: 0.95rem; line-height: 1.5;">
+              Abra o app do seu banco, escolha Pix e escaneie o QR Code ou cole o código abaixo.
+            </p>
+            
+            <!-- QR Code -->
+            <div id="pixQrCode" style="background: white; padding: 1.5rem; border-radius: 16px; border: 2px solid #e2e8f0; margin-bottom: 1.5rem; display: inline-block;">
+              <!-- QR Code will be inserted here -->
+            </div>
+
+            <!-- Código PIX (Encurtado) -->
+            <div style="margin-bottom: 1.5rem;">
+              <div style="background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 0.75rem 1rem; margin-bottom: 1rem; max-width: 100%; overflow: hidden;">
+                <input 
+                  type="text" 
+                  id="pixCodeInput" 
+                  readonly 
+                  style="width: 100%; border: none; background: transparent; font-size: 0.8rem; font-family: 'Courier New', monospace; text-align: center; outline: none; color: #475569; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"
+                />
+              </div>
+              
+              <!-- Botão Copiar com Efeito Pulsar -->
+              <button 
+                id="btnCopyPix" 
+                onclick="copyPixCode()"
+                style="width: 100%; max-width: 320px; padding: 1rem 1.5rem; background: #3b82f6; color: white; border: none; border-radius: 999px; font-weight: 700; font-size: 0.95rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.5rem; transition: all 0.3s; box-shadow: 0 4px 14px rgba(59, 130, 246, 0.4); margin: 0 auto; position: relative;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width: 20px; height: 20px;">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                  <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+                </svg>
+                <span>COPIAR CÓDIGO</span>
+              </button>
+            </div>
+
+            <!-- Cronômetro + Status de Aguardando -->
+            <div style="background: #fef3c7; border: 1px solid #fde68a; padding: 1rem 1.25rem; border-radius: 12px; margin-bottom: 1.5rem;">
+              <div style="display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+                <!-- Timer -->
+                <div style="display: flex; align-items: center; gap: 0.5rem; color: #92400e; font-weight: 700; font-size: 1rem;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width: 20px; height: 20px;">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M12 6v6l4 2"/>
+                  </svg>
+                  <span id="pixTimer" style="font-family: 'Courier New', monospace; font-size: 1.1rem;">10:00</span>
+                </div>
+                
+                <!-- Status -->
+                <div style="display: flex; align-items: center; gap: 0.5rem; color: #92400e; font-weight: 600; font-size: 0.875rem;">
+                  <div class="spinner" style="width: 16px; height: 16px; border: 2px solid #fde68a; border-top-color: #f59e0b; border-radius: 50%; animation: spin 1s linear infinite;"></div>
+                  <span>Aguardando pagamento...</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Step 3: Success -->
+        <div id="checkoutStep3" class="checkout-step" style="display: none; padding: 3rem 1.5rem; text-align: center;">
+          <div style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
+            <svg viewBox="0 0 24 24" fill="white" style="width: 48px; height: 48px;">
+              <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/>
+            </svg>
+          </div>
+          <h3 style="font-size: 1.75rem; font-weight: 700; color: #0f172a; margin-bottom: 0.75rem;">Pagamento Confirmado!</h3>
+          <p style="color: #64748b; font-size: 1rem; line-height: 1.6; margin-bottom: 2rem;">
+            Seu pedido está sendo processado. Em breve você receberá seus <strong id="successService"></strong>.
+          </p>
+          <button id="btnCloseSuccess" style="padding: 1rem 2rem; background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; border: none; border-radius: 12px; font-weight: 700; font-size: 1rem; cursor: pointer; transition: all 0.3s; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);"
+            onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 8px 20px rgba(16, 185, 129, 0.4)'"
+            onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 12px rgba(16, 185, 129, 0.3)'">
+            Fechar
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <style>
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+      
+      @keyframes pulse {
+        0%, 100% {
+          box-shadow: 0 4px 14px rgba(59, 130, 246, 0.4);
+          transform: scale(1);
+        }
+        50% {
+          box-shadow: 0 6px 20px rgba(59, 130, 246, 0.6);
+          transform: scale(1.02);
+        }
+      }
+      
+      #btnCopyPix {
+        animation: pulse 2s ease-in-out infinite;
+      }
+      
+      #btnCopyPix:hover {
+        background: #2563eb !important;
+        animation: none;
+        transform: scale(1.05);
+      }
+      
+      #btnCopyPix:active {
+        transform: scale(0.98);
+      }
+      
+      #checkoutModalOverlay.active {
+        display: flex !important;
+      }
+      #checkoutModalClose:hover {
+        background: rgba(0, 0, 0, 0.1) !important;
+        transform: rotate(90deg);
+      }
+    </style>
+
+    <!-- DEPOSIT MODAL - Seleção de Valores -->
     <div class="modal-overlay" id="modalOverlay">
-      <div class="modal">
+      <div class="modal modal-deposit">
         <div class="modal-header">
-          <h3 class="modal-title">Depositar Saldo</h3>
+          <div style="display: flex; align-items: center; gap: 0.75rem;">
+            <div style="background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+              <svg viewBox="0 0 24 24" fill="white" style="width: 22px; height: 22px;">
+                <path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/>
+              </svg>
+            </div>
+            <h3 class="modal-title">Depositar Saldo</h3>
+          </div>
           <button class="modal-close" id="modalClose">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
           </button>
         </div>
         <div class="modal-body">
-          <p class="modal-desc">Em breve você poderá depositar saldo diretamente aqui. Fique atento às atualizações!</p>
-          <div class="modal-coming-soon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-            <span>Em breve</span>
+          <p class="deposit-question">QUAL QUANTIA VOCÊ DESEJA DEPOSITAR?</p>
+          
+          <div class="deposit-grid">
+            <button class="deposit-value-btn" data-value="1000" onclick="selectDepositValue(10.00)">
+              <span class="deposit-currency">R$</span>
+              <span class="deposit-amount">10</span>
+            </button>
+            <button class="deposit-value-btn" data-value="2000" onclick="selectDepositValue(20.00)">
+              <span class="deposit-currency">R$</span>
+              <span class="deposit-amount">20</span>
+            </button>
+            <button class="deposit-value-btn" data-value="3000" onclick="selectDepositValue(30.00)">
+              <span class="deposit-currency">R$</span>
+              <span class="deposit-amount">30</span>
+            </button>
+            <button class="deposit-value-btn" data-value="5000" onclick="selectDepositValue(50.00)">
+              <span class="deposit-currency">R$</span>
+              <span class="deposit-amount">50</span>
+            </button>
+            <button class="deposit-value-btn" data-value="7000" onclick="selectDepositValue(70.00)">
+              <span class="deposit-currency">R$</span>
+              <span class="deposit-amount">70</span>
+            </button>
+            <button class="deposit-value-btn" data-value="10000" onclick="selectDepositValue(100.00)">
+              <span class="deposit-currency">R$</span>
+              <span class="deposit-amount">100</span>
+            </button>
+            <button class="deposit-value-btn" data-value="15000" onclick="selectDepositValue(150.00)">
+              <span class="deposit-currency">R$</span>
+              <span class="deposit-amount">150</span>
+            </button>
+            <button class="deposit-value-btn" data-value="25000" onclick="selectDepositValue(250.00)">
+              <span class="deposit-currency">R$</span>
+              <span class="deposit-amount">250</span>
+            </button>
+            <button class="deposit-value-btn" data-value="40000" onclick="selectDepositValue(400.00)">
+              <span class="deposit-currency">R$</span>
+              <span class="deposit-amount">400</span>
+            </button>
+            <button class="deposit-value-btn" data-value="60000" onclick="selectDepositValue(600.00)">
+              <span class="deposit-currency">R$</span>
+              <span class="deposit-amount">600</span>
+            </button>
+            <button class="deposit-value-btn" data-value="80000" onclick="selectDepositValue(800.00)">
+              <span class="deposit-currency">R$</span>
+              <span class="deposit-amount">800</span>
+            </button>
+            <button class="deposit-value-btn" data-value="100000" onclick="selectDepositValue(1000.00)">
+              <span class="deposit-currency">R$</span>
+              <span class="deposit-amount">1.000</span>
+            </button>
           </div>
-        </div>
-        <div class="modal-footer">
-          <button class="modal-btn-close" id="modalBtnClose">Fechar</button>
         </div>
       </div>
     </div>
